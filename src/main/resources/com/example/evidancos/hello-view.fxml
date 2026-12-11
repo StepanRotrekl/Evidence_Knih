@@ -4,81 +4,157 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="360.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.evidenceknih.HelloController">
+<BorderPane prefHeight="360.0"
+            prefWidth="450.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.evidancos.HelloController">
+
     <top>
         <MenuBar BorderPane.alignment="CENTER">
             <menus>
+
                 <Menu text="Soubor">
                     <items>
-                        <MenuItem onAction="#onUlozitClick" text="Uložit"/>
-                        <MenuItem onAction="#onVymazatClick" text="Vymazat"/>
+                        <MenuItem text="Uložit"
+                                  onAction="#onUlozitClick"/>
+
+                        <MenuItem text="Vymazat"
+                                  onAction="#onVymazatClick"/>
+
                         <SeparatorMenuItem/>
-                        <MenuItem onAction="#onKonecClick" text="Konec"/>
+
+                        <MenuItem text="Konec"
+                                  onAction="#onKonecClick"/>
                     </items>
                 </Menu>
+
                 <Menu text="Nápověda">
                     <items>
-                        <MenuItem onAction="#onOAplikaciClick" text="O aplikaci"/>
+                        <MenuItem text="O aplikaci"
+                                  onAction="#onOAplikaciClick"/>
                     </items>
                 </Menu>
+
             </menus>
         </MenuBar>
     </top>
 
     <center>
-        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+        <VBox spacing="10.0"
+              BorderPane.alignment="CENTER">
+
             <padding>
-                <Insets bottom="10.0" left="15.0" right="15.0" top="15.0"/>
+                <Insets bottom="10.0"
+                        left="15.0"
+                        right="15.0"
+                        top="15.0"/>
             </padding>
+
             <children>
+
                 <GridPane hgap="10.0" vgap="10.0">
+
                     <columnConstraints>
-                        <ColumnConstraints minWidth="95.0" prefWidth="95.0"/>
+                        <ColumnConstraints minWidth="95.0"
+                                           prefWidth="95.0"/>
+
                         <ColumnConstraints hgrow="ALWAYS"/>
                     </columnConstraints>
+
                     <rowConstraints>
                         <RowConstraints/>
                         <RowConstraints/>
                         <RowConstraints/>
                         <RowConstraints/>
                     </rowConstraints>
+
                     <children>
-                        <Label text="Název knihy:*" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <TextField fx:id="tfNazev" promptText="Např. R.U.R." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-                        <Label text="Autor:*" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <TextField fx:id="tfAutor" promptText="Např. Karel Čapek" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Název knihy:*"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="0"/>
 
-                        <Label text="Rok vydání:*" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <TextField fx:id="tfRok" promptText="Např. 1920" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <TextField fx:id="tfNazev"
+                                   promptText="Např. R.U.R."
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="0"/>
 
-                        <Label text="Poznámka:" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="TOP"/>
-                        <TextArea fx:id="taPoznamka" prefRowCount="4" promptText="Volitelná poznámka ke knize..." wrapText="true"
-                                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label text="Autor:*"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="1"/>
+
+                        <TextField fx:id="tfAutor"
+                                   promptText="Např. Karel Čapek"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="1"/>
+
+                        <Label text="Rok vydání:*"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="2"/>
+
+                        <TextField fx:id="tfRok"
+                                   promptText="Např. 1920"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="2"/>
+
+                        <Label text="Poznámka:"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="3"
+                               GridPane.valignment="TOP"/>
+
+                        <TextArea fx:id="taPoznamka"
+                                  prefRowCount="4"
+                                  promptText="Volitelná poznámka ke knize..."
+                                  wrapText="true"
+                                  GridPane.columnIndex="1"
+                                  GridPane.rowIndex="3"/>
+
                     </children>
                 </GridPane>
 
-                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <HBox alignment="CENTER_RIGHT"
+                      spacing="10.0">
+
                     <children>
-                        <Button defaultButton="true" onAction="#onUlozitClick" text="Uložit"/>
-                        <Button onAction="#onVymazatClick" text="Vymazat"/>
-                        <Button onAction="#onKonecClick" text="Konec"/>
+
+                        <Button text="Uložit"
+                                defaultButton="true"
+                                onAction="#onUlozitClick"/>
+
+                        <Button text="Vymazat"
+                                onAction="#onVymazatClick"/>
+
+                        <Button text="Konec"
+                                onAction="#onKonecClick"/>
+
                     </children>
                 </HBox>
+
             </children>
         </VBox>
     </center>
 
     <bottom>
-        <HBox style="-fx-background-color: #f0f0f0; -fx-border-color: #cccccc; -fx-border-width: 1 0 0 0;"
+        <HBox style="-fx-background-color: #f0f0f0;
+                     -fx-border-color: #cccccc;
+                     -fx-border-width: 1 0 0 0;"
               BorderPane.alignment="CENTER">
+
             <padding>
-                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0"/>
+                <Insets bottom="8.0"
+                        left="15.0"
+                        right="15.0"
+                        top="8.0"/>
             </padding>
+
             <children>
-                <Label fx:id="lblPocet" text="Počet uložených knih od spuštění: 0"/>
+
+                <Label fx:id="lblPocet"
+                       text="Počet uložených knih od spuštění: 0"/>
+
             </children>
         </HBox>
     </bottom>
+
 </BorderPane>
