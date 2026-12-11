@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="360.0"
-            prefWidth="450.0"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.evidancos.HelloController">
+<BorderPane prefHeight="360.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.evidancos.HelloController">
 
     <top>
         <MenuBar BorderPane.alignment="CENTER">
@@ -16,23 +25,19 @@
 
                 <Menu text="Soubor">
                     <items>
-                        <MenuItem text="Uložit"
-                                  onAction="#onUlozitClick"/>
+                        <MenuItem onAction="#onUlozitClick" text="Uložit" />
 
-                        <MenuItem text="Vymazat"
-                                  onAction="#onVymazatClick"/>
+                        <MenuItem onAction="#onVymazatClick" text="Vymazat" />
 
-                        <SeparatorMenuItem/>
+                        <SeparatorMenuItem />
 
-                        <MenuItem text="Konec"
-                                  onAction="#onKonecClick"/>
+                        <MenuItem onAction="#onKonecClick" text="Konec" />
                     </items>
                 </Menu>
 
                 <Menu text="Nápověda">
                     <items>
-                        <MenuItem text="O aplikaci"
-                                  onAction="#onOAplikaciClick"/>
+                        <MenuItem onAction="#onOAplikaciClick" text="O aplikaci" />
                     </items>
                 </Menu>
 
@@ -41,92 +46,64 @@
     </top>
 
     <center>
-        <VBox spacing="10.0"
-              BorderPane.alignment="CENTER">
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
 
             <padding>
-                <Insets bottom="10.0"
-                        left="15.0"
-                        right="15.0"
-                        top="15.0"/>
+                <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
             </padding>
 
             <children>
+            <Label alignment="TOP_CENTER" text="Nová kniha" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
 
                 <GridPane hgap="10.0" vgap="10.0">
 
                     <columnConstraints>
-                        <ColumnConstraints minWidth="95.0"
-                                           prefWidth="95.0"/>
+                        <ColumnConstraints minWidth="95.0" prefWidth="95.0" />
 
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
 
                     <rowConstraints>
-                        <RowConstraints/>
-                        <RowConstraints/>
-                        <RowConstraints/>
-                        <RowConstraints/>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
                     </rowConstraints>
 
                     <children>
 
-                        <Label text="Název knihy:*"
-                               GridPane.columnIndex="0"
-                               GridPane.rowIndex="0"/>
+                        <Label text="Název knihy:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                        <TextField fx:id="tfNazev"
-                                   promptText="Např. R.U.R."
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="0"/>
+                        <TextField fx:id="tfNazev" promptText="Např. R.U.R." GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                        <Label text="Autor:*"
-                               GridPane.columnIndex="0"
-                               GridPane.rowIndex="1"/>
+                        <Label text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                        <TextField fx:id="tfAutor"
-                                   promptText="Např. Karel Čapek"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="1"/>
+                        <TextField fx:id="tfAutor" promptText="Např. Karel Čapek" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                        <Label text="Rok vydání:*"
-                               GridPane.columnIndex="0"
-                               GridPane.rowIndex="2"/>
+                        <Label text="Rok vydání:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
 
-                        <TextField fx:id="tfRok"
-                                   promptText="Např. 1920"
-                                   GridPane.columnIndex="1"
-                                   GridPane.rowIndex="2"/>
+                        <TextField fx:id="tfRok" promptText="Např. 1920" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                        <Label text="Poznámka:"
-                               GridPane.columnIndex="0"
-                               GridPane.rowIndex="3"
-                               GridPane.valignment="TOP"/>
+                        <Label text="Poznámka:" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="TOP" />
 
-                        <TextArea fx:id="taPoznamka"
-                                  prefRowCount="4"
-                                  promptText="Volitelná poznámka ke knize..."
-                                  wrapText="true"
-                                  GridPane.columnIndex="1"
-                                  GridPane.rowIndex="3"/>
+                        <TextArea fx:id="taPoznamka" prefRowCount="4" promptText="Volitelná poznámka ke knize..." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                     </children>
                 </GridPane>
 
-                <HBox alignment="CENTER_RIGHT"
-                      spacing="10.0">
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
 
                     <children>
 
-                        <Button text="Uložit"
-                                defaultButton="true"
-                                onAction="#onUlozitClick"/>
+                        <Button defaultButton="true" onAction="#onUlozitClick" text="Uložit" />
 
-                        <Button text="Vymazat"
-                                onAction="#onVymazatClick"/>
+                        <Button onAction="#onVymazatClick" text="Vymazat" />
 
-                        <Button text="Konec"
-                                onAction="#onKonecClick"/>
+                        <Button onAction="#onKonecClick" text="Konec" />
 
                     </children>
                 </HBox>
@@ -136,22 +113,15 @@
     </center>
 
     <bottom>
-        <HBox style="-fx-background-color: #f0f0f0;
-                     -fx-border-color: #cccccc;
-                     -fx-border-width: 1 0 0 0;"
-              BorderPane.alignment="CENTER">
+        <HBox style="-fx-background-color: #f0f0f0;                      -fx-border-color: #cccccc;                      -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
 
             <padding>
-                <Insets bottom="8.0"
-                        left="15.0"
-                        right="15.0"
-                        top="8.0"/>
+                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
             </padding>
 
             <children>
 
-                <Label fx:id="lblPocet"
-                       text="Počet uložených knih od spuštění: 0"/>
+                <Label fx:id="lblPocet" text="Počet uložených knih od spuštění: 0" />
 
             </children>
         </HBox>
