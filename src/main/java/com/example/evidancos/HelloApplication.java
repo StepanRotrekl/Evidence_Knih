@@ -15,7 +15,7 @@ public class HelloApplication extends Application {
                 HelloApplication.class.getResource("hello-view.fxml")
         );
 
-        Scene scene = new Scene(fxmlLoader.load(), 450, 360);
+        Scene scene = new Scene(fxmlLoader.load(), 640, 360);
 
         stage.setTitle("Evidence knih");
         stage.setScene(scene);
